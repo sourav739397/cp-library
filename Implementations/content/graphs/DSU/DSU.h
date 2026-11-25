@@ -18,4 +18,4 @@ struct DSU {
 		if (e[u] > e[v]) swap(u, v);
 		e[u] += e[v]; e[v] = u; return true;
 	}
-}
+};
