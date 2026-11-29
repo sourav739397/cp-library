@@ -2,7 +2,8 @@
 
 show_help() {
 	echo "CPA --parse              parse problems from Competitive Companion"
-	echo "CPA --test   path/A.cpp  compile and run against all samples"
+	echo "CPA --test   path/A.cpp  g++ -O2 build, run all samples"
+	echo "CPA --debug  path/A.cpp  clang++ -DLOCAL build with sanitizers, run all samples"
 	echo "CPA --stress path/A.cpp  stress test (gen.cpp and slow.cpp in the same folder)"
 	echo "CPA --help               show this help"
 }
