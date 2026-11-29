@@ -274,12 +274,12 @@ case "$1" in
 		exit $?
 		;;
 	--test)
-		[[ -n $2 ]] || { echo -e "\033[1;31m󱙑  Missing source file\033[0m: For help run \033[1;33mCPA --help\033[0m"; exit 1; }
+		[[ -f $2 ]] || { echo -e "\033[1;31m󱙑  Missing source file\033[0m: For help run \033[1;33mCPA --help\033[0m"; exit 1; }
 		compile_file "$2" 0 || exit 1
 		run_test "$2"
 		;;
 	--stress)
-		[[ -n $2 ]] || { echo -e "\033[1;31m󱙑  Missing source file\033[0m: For help run \033[1;33mCPA --help\033[0m"; exit 1; }
+		[[ -f $2 ]] || { echo -e "\033[1;31m󱙑  Missing source file\033[0m: For help run \033[1;33mCPA --help\033[0m"; exit 1; }
 		stress_test "$2"
 		exit $?
 		;;
