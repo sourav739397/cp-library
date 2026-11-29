@@ -75,12 +75,12 @@ PY
 
 
 compile_file() {
-	local src=$1 fast=$2
+	local src=$1 flag=$2
 
 	echo -e "\033[1;34m  Compiling:\033[0m $src"
 
-	if [[ "$fast" == 1 ]]; then
-		g++ -std=c++26 -O2 "$src" -o "${src%.*}" || return 1
+	if [[ "$flag" == --test ]]; then
+		g++ -std=c++26 -include "$HOME/cp-library/Implementations/content/contest/debug.h" -O2 "$src" -o "${src%.*}" || return 1
 	else
 		clang++ -DLOCAL -include "$HOME/cp-library/Implementations/content/contest/debug.h" -std=c++26 -Wshadow -Wall -Wno-unused-result -g -fsanitize=address,undefined -D_GLIBCXX_DEBUG "$src" -o "${src%.*}" || return 1
 	fi
@@ -137,6 +137,9 @@ run_test() {
 			print_comparison "/tmp/cp_out" "$dir/$index.out"
 		fi
 	done
+
+	# remove executable after testing
+	rm -f "$exe"
 
 	echo -ne "\033[1;36m  Final Score: \033[0m"
 	echo -e "\033[1;31m$((total-pass))\033[0m /\033[1;32m $pass\033[0m / \033[1;37m$total\033[0m"
@@ -273,9 +276,9 @@ case "$1" in
 		parse_problem
 		exit $?
 		;;
-	--test)
+	--test|--debug)
 		[[ -f $2 ]] || { echo -e "\033[1;31m󱙑  Missing source file\033[0m: For help run \033[1;33mCPA --help\033[0m"; exit 1; }
-		compile_file "$2" 0 || exit 1
+		compile_file "$2" "$1" || exit 1
 		run_test "$2"
 		;;
 	--stress)
