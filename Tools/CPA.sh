@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 show_help() {
-	echo "CPA --parse              parse problems from Competitive Companion"
+	echo "CPA --parse [dir]       parse problems from Competitive Companion (into dir, default: current folder)"
 	echo "CPA --test   path/A.cpp  g++ -O2 build, run all samples"
 	echo "CPA --debug  path/A.cpp  clang++ -DLOCAL build with sanitizers, run all samples"
 	echo "CPA --stress path/A.cpp  stress test (gen.cpp and slow.cpp in the same folder)"
@@ -9,6 +9,10 @@ show_help() {
 }
 
 parse_problem() {
+	if [[ -n $1 ]]; then
+		mkdir -p "$1" && cd "$1" || { echo -e "\033[1;31m󱙑  Can't use folder:\033[0m $1"; return 1; }
+	fi
+
 	echo -e "\033[1;33m󰮏\033[0m  Click the Parse Task in your browser"
 
 	declare -a problems
@@ -71,7 +75,7 @@ PY
 		names+=("$name")
 	done
 	printf -v joined '%s, ' "${names[@]}"
-	echo -e "\033[1;36m󱁯  Saved:\033[0m ${joined%, }"
+	echo -e "\033[1;36m󱁯  Saved in $PWD:\033[0m ${joined%, }"
 }
 
 
@@ -274,7 +278,7 @@ case "$1" in
 		show_help
 		;;
 	--parse)
-		parse_problem
+		parse_problem "$2"
 		exit $?
 		;;
 	--test|--debug)
