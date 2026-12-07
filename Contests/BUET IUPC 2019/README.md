@@ -6,7 +6,7 @@
 | :--- | :--- |
 | **Problemset** | [Toph](https://toph.co/c/buet-cse-fest-2019-iupc) |
 | **Standings** | [Toph Standings](https://toph.co/c/buet-cse-fest-2019-iupc/standings) |
-| **Editorial** | [Codeforces Editorial](https://codeforces.com/gym/106631/attachments/download/38734/Tutorial%20-%20IUT%20IUPC%202026.pdf) |
+| **Editorial** | — |
 
 ---
 
