@@ -8,7 +8,7 @@
 
 // For A,B>=0, finds (x,y) s.t.
 pair<int64_t, int64_t> euclid(int64_t A, int64_t B) {
-  // Ax+By=gcd(A,B), |Ax|,|By|<=AB/gcd(A,B)
+	// Ax+By=gcd(A,B), |Ax|,|By|<=AB/gcd(A,B)
 	if (!B) return {1, 0};
 	pair<int64_t, int64_t> p = euclid(B, A%B);
 	return {p.second, p.first - A/B*p.second};
