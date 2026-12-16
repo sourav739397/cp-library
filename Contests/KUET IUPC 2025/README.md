@@ -5,7 +5,7 @@
 | Resource | Link |
 | :--- | :--- |
 | **Problemset** | [BAPS Contests Archive](https://github.com/baps-problemset-archive/contests-archive/blob/main/kuet-iupc-2025/statements.pdf) |
- **Standings** | [BAPSOJ Standings](https://bapsoj.org/contests/miaki-presents-kuet-iupc-onsite-2025/standings) |
+| **Standings** | [BAPSOJ Standings](https://bapsoj.org/contests/miaki-presents-kuet-iupc-onsite-2025/standings) |
 | **Editorial** | [BAPS Contests Archive](https://github.com/baps-problemset-archive/contests-archive/blob/main/kuet-iupc-2025/editorials.pdf) |
 
 ---
