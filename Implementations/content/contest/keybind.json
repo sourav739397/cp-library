@@ -1,9 +1,17 @@
 [
 	{
-		"key": "alt+r",
+		"key": "alt+c", // compile
 		"command": "workbench.action.terminal.sendSequence",
-		"args": {
-			"text": "bash run.sh ${fileBasenameNoExtension}\n"
-		}
+		"args": { "text": "bash compile.sh ${relativeFile}\n" }
+	},
+	{
+		"key": "alt+d", // test solution (compile first)
+		"command": "workbench.action.terminal.sendSequence",
+		"args": { "text": "bash test.sh ${relativeFile}\n" }
+	},
+	{
+		"key": "alt+x", // run (compile first)
+		"command": "workbench.action.terminal.sendSequence",
+		"args": { "text": "./${relativeFileDirname}/${fileBasenameNoExtension}\n" }
 	}
 ]
